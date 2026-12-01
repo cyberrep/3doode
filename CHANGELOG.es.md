@@ -4,6 +4,7 @@
 
 Todo lo que cambió en el **menú** (`boot.iso`), en el **firmware TADEU** y en el **generador** (`generate_usb.py`), de la versión más nueva a la más antigua.
 
+- [Menu — 1.7](#menu--17)
 - [Menu — 1.6](#menu--16)
 - [Menu — 1.5](#menu--15)
 - [Menu — 1.4](#menu--14)
@@ -14,6 +15,34 @@ Todo lo que cambió en el **menú** (`boot.iso`), en el **firmware TADEU** y en 
 - [Menú — antes de la 1.0 (versiones 0.x)](#menú--antes-de-la-10-versiones-0x)
 - [Firmware TADEU](#firmware-tadeu)
 - [Generador (generate_usb.py)](#generador-generate_usbpy)
+
+---
+
+## Menu — 1.7
+
+> ⭐ **Junto con esta versión: firmware TADEU 1.0.8, un solo archivo para todas las placas.** El firmware descubre la placa por sí mismo; se acabó elegir DIR-HIGH o DIR-LOW. Detalles en la sección *Firmware TADEU*, más abajo.
+
+**Pantalla principal**
+- 💿 **CD nuevo en la caja "Jugar CD"** (Xport): disco con reflejo de arcoíris, que gira cuando la caja está seleccionada. El mismo disco aparece grande en la pantalla "Jugar el CD" mientras el CD carga.
+- 🧹 **Caja "Juegos" más limpia**: muestra solo el número de juegos, sin repetir la palabra; el control y el CD ya no tocan la línea de arriba de la caja.
+
+**Protector de pantalla**
+- 🌙 **La pantalla se oscurece poco a poco** antes de que entre el protector. Cualquier botón lo cancela.
+
+**Correcciones**
+- 📋 **Lista de juegos leída cada vez que se encendía la consola**: cuando el archivo de la lista guardada quedaba incompleto en la tarjeta, el menú volvía a leer todos los juegos siempre. Ahora lo detecta y vuelve a grabar el archivo.
+- 🕐 **Reloj que aparecía sin el módulo RTC**: en placas sin el reloj, el menú mostraba la hora y la opción de reloj. Ahora detecta el reloj detenido y oculta los dos.
+
+**Página web**
+- ✅ **Firmware único**: la página ya no pregunta "DIR-HIGH o DIR-LOW" y graba siempre el **TADEU 1.0.8**, con el aviso de la pantalla negra de la primera vez al lado.
+- 🖼️ **Portadas y capturas de libretro** como fuente extra en *Buscar el juego*. La búsqueda queda arriba y muestra qué es de nuestra biblioteca y qué es de libretro.
+- ✏️ **Tus propios textos**: año, género, desarrolladora, editora y descripción de cada juego.
+- 📤 **Enviar a la biblioteca**: junta los medios que añadiste y abre el pedido en GitHub.
+- 🗂️ **Medios en grupos**: *Tus medios*, *Medios* y *ODE* (Menú y Firmware), con los botones en el estilo nuevo.
+- Un juego con `.cue` y `.iso` ya no aparece duplicado.
+- Textos prestados de otra región cuando la tuya no tiene descripción.
+- Renombrar respeta el número del disco y acepta el juego que vinculaste a mano.
+- El `.bat` de renombrar ya no crea archivos sueltos en la raíz de la tarjeta.
 
 ---
 
@@ -354,6 +383,30 @@ Del 10 de octubre al 9 de noviembre de 2026.
 
 ## Firmware TADEU
 
+### 1.0.8 — ⭐ un solo firmware para todas las placas
+
+> 🏆 **Ningún otro firmware de ODE de 3DO hace esto.** Se acabó la duda "¿mi placa es DIR-HIGH o DIR-LOW?" y se acabó grabar el archivo equivocado y quedarse en pantalla negra. **Un solo archivo: el firmware descubre la placa por sí mismo.**
+
+- 🧠 **Aprende la placa por sí mismo.** Las placas del ODE usan uno de dos chips de dirección de datos, que funcionan con la señal invertida uno respecto al otro. Antes había un archivo para cada uno (DIR alto y DIR bajo). Ahora, en el primer encendido, el firmware prueba, descubre cuál es tu placa y guarda el ajuste dentro del Pico. Ocurre una sola vez.
+- 📦 **Un archivo para todo: `TADEU_1.0.8_HIBRIDA.uf2`.** Sirve en FZ-1, FZ-10, GoldStar y Sanyo; en placas solo con el ODE y en placas ODE + CD-ROM con interruptor físico; en Pico de 2 MB o de 4 MB.
+- 🔁 **GoldStar / Sanyo: se acabó el logo repitiéndose.** Con el pendrive ya conectado al encender, el logo quedaba en bucle. El USB ahora arranca 1 segundo después del ODE (antes eran 0,5 s).
+- 🕐 **Placas con tres 74LVC4245 (dual)**: el reloj solo se inicia después del ODE y del USB, y el arranque queda igual al del firmware original.
+- 💾 **El ajuste no se pierde.** Actualizar el firmware después, desde el menú o por BOOTSEL, mantiene lo que aprendió. En otra placa, de tipo distinto, el Pico aprende de nuevo.
+
+> ⚠️ **¿Pantalla negra la primera vez? ¡Es normal!**
+> 1. **No apagues todavía.**
+> 2. Espera a que el **LED del Pico parpadee rápido** (10 a 30 segundos).
+> 3. Apaga la consola, espera 5 segundos y enciéndela de nuevo.
+> 4. El menú abre. El ajuste quedó guardado y **esto no se repite**.
+>
+> LED parpadeando **despacio** = no pudo guardar. Apaga, enciende y repite.
+
+**Cómo instalar**
+- **Ya tienes el TADEU**: graba la tarjeta con la página web (o con el generador) y usa *Opciones → Dispositivo ODE → Actualizar firmware* en el menú.
+- **No tienes el TADEU**: haz antes la copia del firmware original; después mantén BOOTSEL, conecta el Pico al PC y arrastra `TADEU_1.0.8_HIBRIDA.uf2`.
+
+Ningún comando del firmware cambió: los menús 1.6 y 1.7 funcionan con la 1.0.8 sin cambios.
+
 ### 1.0.7
 - ⚠️ **Antes de instalar el TADEU por primera vez, haz una copia del firmware original** con `picotool` (paso a paso en el README). El TADEU todavía no se probó en las placas dual de la FZ-10, ni en GoldStar y Sanyo.
 - ⚡ **Optimizar USB: las carpetas de medios van al principio.**
@@ -422,6 +475,9 @@ Las placas del ODE tienen un chip que controla el sentido de los datos entre el 
 ---
 
 ## Generador (`generate_usb.py`)
+
+### Diciembre de 2026 (menú 1.7)
+- **Firmware único**: el generador ya no pregunta cuál es tu placa. Descarga el **TADEU 1.0.8** (`TADEU_1.0.8_HIBRIDA.uf2`), graba al lado la versión que el menú muestra antes de actualizar y avisa del paso de la pantalla negra en el primer encendido.
 
 ### Noviembre de 2026 (menú 1.6)
 - **`--pak` / `--sem-pak`**: monta (o borra) los paquetes de portadas y capturas que el menú 1.6 lee con el firmware TADEU 1.0.7.

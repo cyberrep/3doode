@@ -81,7 +81,7 @@ Marca lo que quieres en la tarjeta:
   - **Individual**: un archivo por imagen, como siempre. Funciona con cualquier firmware.
   - Al cambiar de formato, la página convierte lo que ya está en la tarjeta.
 
-**La página sabe qué tiene la tarjeta.** Después de encender la consola una vez con el menú 1.6, la tarjeta guarda la versión del menú y la del firmware. La página lo muestra en *Medios* ("En la tarjeta: Menú 1.6 ✓ · firmware TADEU 1.0.7 ✓") y ya deja en **No** lo que está en la versión actual. Arriba en la página están siempre las versiones actuales: **BOOT** y **FIRMWARE**.
+**La página sabe qué tiene la tarjeta.** Después de encender la consola una vez con el menú 1.6, la tarjeta guarda la versión del menú y la del firmware. La página lo muestra en *Medios* ("En la tarjeta: Menú 1.7 ✓ · firmware TADEU 1.0.8 ✓") y ya deja en **No** lo que está en la versión actual. Arriba en la página están siempre las versiones actuales: **BOOT** y **FIRMWARE**.
 
 <p align="center"><img src="../github/site-3-midias.png" width="640" alt="Medios"></p>
 
@@ -91,9 +91,9 @@ Solo se copian los archivos **de tus juegos**. Lo que está en tu tarjeta y no e
 
 > ⚠️ **¿Primera vez con el TADEU? Haz antes la copia del firmware original** (mira el aviso en el [README](../README.es.md)).
 >
-> ⚠️ **Firmware: ¿DIR-HIGH o DIR-LOW?**
-> **DIR-LOW**: placa original Waveshare. **DIR-HIGH**: placas clon (tzmwx, TaiHu).
-> ¿Grabaste el equivocado? La consola muestra el logo de 3DO y la pantalla queda en negro. No se estropea nada: pon el Pico en BOOTSEL y graba el otro.
+> ⭐ **Firmware: un solo archivo para todas las placas.** La página graba siempre el **TADEU 1.0.8**; ya no existe la elección DIR-HIGH o DIR-LOW.
+>
+> ⚠️ **¿Pantalla negra en el primer encendido después de actualizar? Es normal.** No apagues: espera a que el LED del Pico parpadee rápido (10 a 30 segundos), apaga la consola, espera 5 segundos y enciéndela de nuevo. El firmware descubrió tu placa y guardó el ajuste; no se repite. LED parpadeando despacio: no se guardó; apaga, enciende y repite.
 
 ### 4. Opciones — ajustar el menú
 

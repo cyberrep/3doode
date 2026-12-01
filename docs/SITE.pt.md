@@ -79,7 +79,7 @@ Marque o que você quer no cartão:
   - **Individual**: um arquivo por imagem, como sempre. Funciona em qualquer firmware.
   - Ao trocar de formato, a página converte o que já está no cartão.
 
-**A página sabe o que o cartão tem.** Depois de ligar o console uma vez com o menu 1.6, o cartão guarda a versão do menu e a do firmware. A página mostra isso em *Mídias* ("No cartão: Menu 1.6 ✓ · firmware TADEU 1.0.7 ✓") e já deixa em **Não** o que está na versão atual. No alto da página ficam sempre as versões atuais: **BOOT** e **FIRMWARE**.
+**A página sabe o que o cartão tem.** Depois de ligar o console uma vez com o menu 1.6, o cartão guarda a versão do menu e a do firmware. A página mostra isso em *Mídias* ("No cartão: Menu 1.7 ✓ · firmware TADEU 1.0.8 ✓") e já deixa em **Não** o que está na versão atual. No alto da página ficam sempre as versões atuais: **BOOT** e **FIRMWARE**.
 
 <p align="center"><img src="../github/site-3-midias.png" width="640" alt="Mídias"></p>
 
@@ -89,9 +89,9 @@ Só os arquivos **dos seus jogos** são copiados. O que está no seu cartão e n
 
 > ⚠️ **Primeira vez com o TADEU? Faça antes o backup do firmware original** (veja o alerta no [README](../README.pt.md#-os-dois-firmwares)).
 >
-> ⚠️ **Firmware: DIR-HIGH ou DIR-LOW?**
-> **DIR-LOW**: placa original Waveshare. **DIR-HIGH**: placas clone (tzmwx, TaiHu).
-> Gravou o errado? O console mostra o logo do 3DO e a tela fica preta. Não estraga nada: ponha o Pico em BOOTSEL e grave o outro.
+> ⭐ **Firmware: um arquivo só para todas as placas.** A página grava sempre o **TADEU 1.0.8**; não existe mais a escolha DIR-HIGH ou DIR-LOW.
+>
+> ⚠️ **Tela preta na primeira ligada depois de atualizar? É normal.** Não desligue: espere o LED do Pico piscar rápido (10 a 30 segundos), desligue o console, espere 5 segundos e ligue de novo. O firmware descobriu a sua placa e guardou o ajuste; isso não se repete. LED piscando devagar: não gravou; desligue, ligue e repita.
 
 ### 4. Opções — ajustar o menu
 

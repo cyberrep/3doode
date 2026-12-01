@@ -12,7 +12,9 @@ Menu (`boot.iso`), firmware e gerador de cartão para a **ODE SataTo3DO** (placa
 
 > **Prefere fazer no PC, ou precisa converter jogos?** Rode o **`generate_usb.py`** — um **único arquivo** que faz todo o resto: baixa a arte, converte capas, telas e vídeos, monta os textos dos jogos e **copia o `boot.iso` (o menu)** para o USB.
 
-**Versões atuais:** menu **1.6** · firmware **TADEU 1.0.7** · [histórico completo](CHANGELOG.pt.md)
+**Versões atuais:** menu **1.7** · firmware **TADEU 1.0.8** · [histórico completo](CHANGELOG.pt.md)
+
+> ⭐ **Novo: firmware TADEU 1.0.8, um firmware só para todas as placas.** Nenhum outro firmware de ODE do 3DO faz isso: ele descobre a sua placa sozinho, na primeira ligada. Acabou a escolha DIR-HIGH ou DIR-LOW. [Saiba mais](#-um-firmware-só-para-todas-as-placas-108)
 
 > ⚠️ **Vindo da 1.3?** Na 1.4 as capas e as telas mudaram: as capas passaram a ser gravadas **na proporção real** (long box e caixa de CD sem esticar) e as imagens ficaram **mais nítidas e limpas**. As imagens antigas **continuam funcionando** no menu 1.4, mas aparecem como antes (esticadas e granuladas). Para ver a diferença, **grave as mídias de novo**: a [página web](https://cyberrep.github.io/3doode/) troca as capas e telas antigas do cartão sozinha na primeira gravação; no `generate_usb.py` elas são refeitas na primeira execução. Atualize o `boot.iso` junto.
 
@@ -45,6 +47,7 @@ Menu (`boot.iso`), firmware e gerador de cartão para a **ODE SataTo3DO** (placa
 | 🚀 **Otimizar USB** | Põe as pastas de capas, telas e vídeos no começo do cartão, onde o ODE as acha na hora. As capas abrem bem mais rápido em cartões com muitos jogos. Leva até 30 s, uma vez só, e não copia nem apaga nada. (firmware 1.0.7) |
 | 🎯 **Leitura direta (*seek*)** | O ODE pula para qualquer ponto de um arquivo aberto. O menu vai direto ao texto do jogo, sem ler o arquivo de descrições desde o começo. (firmware 1.0.7) |
 | 📦 **Capas e telas em pacote** | Todas as capas num arquivo só, e as telas em outro: o menu vai direto à imagem. Gerado pela página web. (firmware 1.0.7) |
+| ⭐ **Um firmware para todas as placas** | Um arquivo só: o firmware descobre a placa sozinho na primeira ligada e guarda o ajuste. Acabou a escolha DIR-HIGH ou DIR-LOW. (firmware 1.0.8) |
 | 🛟 **Sempre recuperável** | Se algo der errado, o BOOTSEL e um `.uf2` resolvem. |
 
 O menu mostra o que o seu ODE tem em *Opções → Dispositivo ODE → Recursos*:
@@ -185,7 +188,7 @@ Com isso o menu:
 > [!CAUTION]
 > # ⚠️ FAÇA BACKUP DO FIRMWARE ORIGINAL ANTES DE INSTALAR O TADEU
 >
-> O firmware TADEU foi testado no **Panasonic FZ-1** e no **FZ-10** com ODE. **Ainda não foi testado nas placas dual (ODE + CD-ROM) do FZ-10, nem em GoldStar e Sanyo.** Se algo não funcionar no seu console, é o backup que traz a sua placa de volta ao que era.
+> O firmware TADEU foi testado no **Panasonic FZ-1** e no **FZ-10** com ODE. **Nas placas dual (ODE + CD-ROM) do FZ-10, em GoldStar e em Sanyo ele ainda foi pouco testado.** Se algo não funcionar no seu console, é o backup que traz a sua placa de volta ao que era.
 >
 > **Guarde uma cópia do firmware que está na sua placa hoje. Leva 5 minutos e só precisa ser feito uma vez.**
 >
@@ -222,6 +225,7 @@ O **menu roda nos dois**: ao ligar, ele pergunta ao ODE qual firmware e qual ver
 | Otimizar USB ou SD: pastas de mídia no começo, capas mais rápidas | — | ✅ (1.0.7) |
 | Leitura direta dentro de um arquivo (*seek*) | — | ✅ (1.0.7) |
 | Capas e telas em pacote (.pak) | — | ✅ (1.0.7) |
+| Um arquivo só para todas as placas (descobre a placa sozinho) | — | ✅ (1.0.8) |
 
 Confira o que o seu ODE tem em *Opções → Dispositivo ODE → Recursos*. Tudo o que depende do TADEU está marcado com o selo 🟣 neste documento.
 
@@ -244,6 +248,7 @@ Confira o que o seu ODE tem em *Opções → Dispositivo ODE → Recursos*. Tudo
 - **Espaço do USB** (tamanho e livre).
 - **Relógio DS3231**: data, hora, temperatura e estado da pilha.
 - **Um código-fonte para as duas placas**: a original (RP2040-Plus, 4 MB) e a clone com Pico comum (2 MB).
+- **Um arquivo só para todas as placas** (1.0.8): o firmware descobre sozinho a direção dos dados da placa, na primeira ligada, e guarda o ajuste na flash do Pico. Atualizar depois não apaga.
 - **Otimizar USB ou SD** (1.0.7): o ODE confere em um instante se as pastas `covers`, `screenshots`, `videos` e `.config` estão no começo da raiz e, a pedido do menu, coloca todas lá só trocando nomes. Nenhum arquivo é copiado.
 - **Leitura direta (*seek*)** (1.0.7): o comando de pular dentro de um arquivo aberto agora funciona de verdade. O menu usa para buscar a descrição do jogo; é a base para guardar todas as capas num arquivo só.
 
@@ -260,9 +265,25 @@ Confira o que o seu ODE tem em *Opções → Dispositivo ODE → Recursos*. Tudo
 
 ¹ Não medido em separado: o firmware de fábrica abre arquivos do mesmo jeito que o TADEU até 1.0.6. ² Depois de otimizar; valor medido com a pasta no começo da raiz. Os tempos mudam com o cartão e com a quantidade de jogos.
 
+### ⭐ Um firmware só para todas as placas (1.0.8)
+
+> 🏆 **Nenhum outro firmware de ODE do 3DO faz isso.** Não existe mais "DIR-HIGH" e "DIR-LOW": o arquivo é um só, **`TADEU_1.0.8_HIBRIDA.uf2`**, e o firmware descobre a sua placa sozinho.
+
+As placas do ODE usam um de dois chips de direção dos dados (74HC245 na original Waveshare, 74LVC4245 nas clones como tzmwx e TaiHu), e eles funcionam com o sinal invertido um do outro. Até a 1.0.7 havia um arquivo para cada, e gravar o errado dava tela preta. A 1.0.8 testa na primeira ligada, descobre a placa e guarda o ajuste no Pico. Acontece **uma vez só**, e atualizar o firmware depois não apaga o ajuste.
+
+> ⚠️ **Tela preta na primeira vez? É normal!**
+> 1. **Não desligue ainda.**
+> 2. Espere o **LED do Pico piscar rápido** (10 a 30 segundos).
+> 3. Desligue o console, espere 5 segundos e ligue de novo.
+> 4. O menu abre. O ajuste ficou gravado e **isso não se repete**.
+>
+> LED piscando **devagar** = não conseguiu gravar. Desligue, ligue e repita.
+
+Compatível com FZ-1, FZ-10, GoldStar e Sanyo; placas só com o ODE e placas ODE + CD-ROM com chave física; Pico de 2 MB ou de 4 MB.
+
 ### Somente ODE ou ODE + CD-ROM
 
-O menu detecta sozinho quantas unidades existem e mostra em *Informações do ODE* como **"Somente ODE"** ou **"ODE + CD-ROM"**. Na hora de instalar o firmware, use o `.uf2` da **sua placa**: gravar o da outra deixa a tela preta depois do logo (basta regravar o certo pelo BOOTSEL). Os arquivos atuais são **`TADEU_1.0.7_DIR-LOW`** e **`TADEU_1.0.7_DIR-HIGH`**. Desde o 1.0.6 eles se chamam **DIR-LOW** (placa original Waveshare, chip 74HC245) e **DIR-HIGH** (placas clone como tzmwx e TaiHu, chip 74LVC4245).
+O menu detecta sozinho quantas unidades existem e mostra em *Informações do ODE* como **"Somente ODE"** ou **"ODE + CD-ROM"**. O firmware é o mesmo para as duas: **`TADEU_1.0.8_HIBRIDA.uf2`**.
 
 ### Placa de expansão (Xport)
 
@@ -588,7 +609,7 @@ Ele **nunca apaga** os seus arquivos.
 
 1. Rode `py generate_usb.py` e siga o assistente.
 2. Ponha o USB no ODE e ligue o console.
-3. (Opcional) Para instalar o **firmware TADEU** pela primeira vez: segure o BOOTSEL, ligue o Pico no PC e arraste o `.uf2` da sua placa para o disco **RPI-RP2**. Depois disso, as atualizações são pelo menu. ⚠️ **Antes, faça o backup do firmware original** (veja o alerta em *Os dois firmwares*).
+3. (Opcional) Para instalar o **firmware TADEU** pela primeira vez: segure o BOOTSEL, ligue o Pico no PC e arraste o `TADEU_1.0.8_HIBRIDA.uf2` para o disco **RPI-RP2**. Depois disso, as atualizações são pelo menu. ⚠️ **Antes, faça o backup do firmware original** (veja o alerta em *Os dois firmwares*).
 4. (Opcional) Instale o **[relógio DS3231](docs/RTC.pt.md)**.
 
 O manual completo do gerador está em **[docs/MANUAL.pt.md](docs/MANUAL.pt.md)**.
@@ -616,7 +637,7 @@ firmware/                backup do firmware e o arquivo de atualização
 
 ```
 boot/        o menu (boot.iso) — sempre a última versão
-firmware/    o firmware TADEU (.uf2) para as duas placas
+firmware/    o firmware TADEU (.uf2), um arquivo só para todas as placas
 media/       capas, telas e vídeos já convertidos para o cartão, e a base de textos dos jogos
 tools/       o gerador (generate_usb.py, um arquivo só)
 docs/        o manual da página web, o manual do gerador e o manual do relógio

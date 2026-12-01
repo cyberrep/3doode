@@ -76,11 +76,13 @@ At the end it shows the **equivalent command**, so you can repeat it without que
 
 ### Firmware (optional)
 
-The generator also prepares the **TADEU firmware**: you say which board you have and it downloads the right file and leaves it in `firmware/` on the USB, ready for *Options → ODE Device → Update firmware*. If your ODE is still on the factory firmware, the first installation is through BOOTSEL: hold the button, plug the Pico into the PC and drag the `.uf2`.
+The generator also prepares the **TADEU firmware**: it downloads the file (one for every board) and leaves it in `firmware/` on the USB, ready for *Options → ODE Device → Update firmware*. If your ODE is still on the factory firmware, the first installation is through BOOTSEL: hold the button, plug the Pico into the PC and drag the `.uf2`.
 
-> ⚠️ **Before installing TADEU for the first time, back up your board's original firmware** (`picotool save -a firmware_original.uf2`). The step by step, with Zadig on Windows, is in the [README](../README.en.md). TADEU has not been tested yet on the FZ-10 dual boards, nor on GoldStar and Sanyo.
+> ⚠️ **Before installing TADEU for the first time, back up your board's original firmware** (`picotool save -a firmware_original.uf2`). The step by step, with Zadig on Windows, is in the [README](../README.en.md). TADEU has had little testing so far on the FZ-10 dual boards, on GoldStar and on Sanyo.
 
-The generator downloads **TADEU 1.0.7** for your board (**DIR-LOW**: original Waveshare; **DIR-HIGH**: tzmwx and TaiHu clones), writes the version next to it, which the menu shows before updating, and records the board in the card's options file.
+The generator downloads **TADEU 1.0.8** (`TADEU_1.0.8_HIBRIDA.uf2`, one file for every board) and writes the version next to it, which the menu shows before updating.
+
+> ⚠️ **Black screen at the first power on after updating? It is normal.** Do not turn off: wait for the Pico LED to blink fast (10 to 30 seconds), turn the console off, wait 5 seconds and turn it on again. The firmware found out your board and saved the setting; it does not happen again. LED blinking slowly: not saved; turn off, turn on and repeat.
 
 ---
 

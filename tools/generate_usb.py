@@ -2492,11 +2492,10 @@ _WIZ_T = {
 # Baixa o .u2f do repo e grava firmware/update.3do (UF2 + trailer FX3D com CRC32,
 # com CRC32) -> o boot valida o CRC antes de gravar.
 FW_REPO    = 'cyberrep/3doode'
-FW_VERSION = '1.0.7'
-# Um arquivo para cada tipo de placa (o chip de direcao dos dados): DIR-LOW = original
-# Waveshare (74HC245); DIR-HIGH = clones tzmwx / TaiHu (74LVC4245).
-FW_FILES   = {'usb': 'TADEU_%s_DIR-LOW.uf2' % FW_VERSION,
-              'dual': 'TADEU_%s_DIR-HIGH.uf2' % FW_VERSION}
+FW_VERSION = '1.0.8'
+# Desde a 1.0.8, um arquivo so para todas as placas: o firmware descobre sozinho, na
+# primeira ligada, a direcao dos dados da placa (antes eram dois: DIR-LOW e DIR-HIGH).
+FW_FILE    = 'TADEU_%s_HIBRIDA.uf2' % FW_VERSION
 FW_URLS    = ['https://raw.githubusercontent.com/' + FW_REPO + '/main/firmware/%s',
               'https://raw.githubusercontent.com/' + FW_REPO + '/master/firmware/%s',
               'https://github.com/' + FW_REPO + '/releases/latest/download/%s']
@@ -2551,7 +2550,11 @@ _FWT = {
    'ask':'Quer preparar a firmware TADEU neste cartao agora?',
    'path':'Pasta do cartao/USB (onde fica a pasta firmware/)',
    'cur':'Qual firmware esta na sua ODE agora?','off':'Oficial (de fabrica / Fixel)','tadeu':'TADEU (a nossa)',
-   'model':'Qual a sua placa?','m_usb':'DIR-LOW: original Waveshare (chip 74HC245)','m_dual':'DIR-HIGH: clone tzmwx / TaiHu (chip 74LVC4245)',
+   'one':'Firmware TADEU %s: um arquivo so para todas as placas.',
+   'bs0':'ATENCAO - se der TELA PRETA na primeira ligada depois de atualizar, e normal:',
+   'bs1':'1) Nao desligue ainda. Espere o LED do Pico piscar rapido (10 a 30 segundos).',
+   'bs2':'2) Desligue o console, espere 5 segundos e ligue de novo. O menu abre.',
+   'bs3':'O ajuste fica gravado e isso nao se repete. LED piscando devagar: nao gravou; desligue, ligue e repita.',
    'dl':'baixando %s ...','dlfail':'nao consegui baixar (sem internet?): %s',
    'badu2f':'o arquivo baixado nao e um .u2f valido - abortei (nada foi gravado).',
    'ok3do':'pronto: firmware/update.3do gravado (%d KB). No console: X -> FIRMWARE -> Atualizar Firmware.',
@@ -2565,7 +2568,11 @@ _FWT = {
    'ask':'Prepare the TADEU firmware on this card now?',
    'path':'Card/USB folder (where the firmware/ folder lives)',
    'cur':'Which firmware is on your ODE right now?','off':'Official (stock / Fixel)','tadeu':'TADEU (ours)',
-   'model':'Which board do you have?','m_usb':'DIR-LOW: original Waveshare (74HC245 chip)','m_dual':'DIR-HIGH: tzmwx / TaiHu clone (74LVC4245 chip)',
+   'one':'TADEU firmware %s: one file for every board.',
+   'bs0':'ATTENTION - a BLACK SCREEN at the first power on after updating is normal:',
+   'bs1':'1) Do not turn off yet. Wait for the Pico LED to blink fast (10 to 30 seconds).',
+   'bs2':'2) Turn the console off, wait 5 seconds and turn it on again. The menu opens.',
+   'bs3':'The setting is saved and this does not happen again. LED blinking slowly: not saved; turn off, turn on and repeat.',
    'dl':'downloading %s ...','dlfail':'could not download (no internet?): %s',
    'badu2f':'the downloaded file is not a valid .u2f - aborted (nothing written).',
    'ok3do':'done: firmware/update.3do written (%d KB). On the console: X -> FIRMWARE -> Update Firmware.',
@@ -2579,7 +2586,11 @@ _FWT = {
    'ask':'Quieres preparar el firmware TADEU en esta tarjeta ahora?',
    'path':'Carpeta de la tarjeta/USB (donde esta la carpeta firmware/)',
    'cur':'Que firmware tiene tu ODE ahora?','off':'Oficial (de fabrica / Fixel)','tadeu':'TADEU (el nuestro)',
-   'model':'Cual es tu placa?','m_usb':'DIR-LOW: original Waveshare (chip 74HC245)','m_dual':'DIR-HIGH: clon tzmwx / TaiHu (chip 74LVC4245)',
+   'one':'Firmware TADEU %s: un solo archivo para todas las placas.',
+   'bs0':'ATENCION - si queda la PANTALLA NEGRA en el primer encendido despues de actualizar, es normal:',
+   'bs1':'1) No apagues todavia. Espera a que el LED del Pico parpadee rapido (10 a 30 segundos).',
+   'bs2':'2) Apaga la consola, espera 5 segundos y enciendela de nuevo. El menu abre.',
+   'bs3':'El ajuste queda guardado y esto no se repite. LED parpadeando despacio: no se guardo; apaga, enciende y repite.',
    'dl':'descargando %s ...','dlfail':'no pude descargar (sin internet?): %s',
    'badu2f':'el archivo descargado no es un .u2f valido - aborte (no se grabo nada).',
    'ok3do':'listo: firmware/update.3do grabado (%d KB). En la consola: X -> FIRMWARE -> Actualizar Firmware.',
@@ -2652,8 +2663,8 @@ def fw_firstrun(lang, default_root='', forced=False):
         if not root: print('   ' + t['skip']); return
         print('   ' + _WIZ_T[lang]['notfound'])
     cur   = _pick('   ' + t['cur'], [('tadeu', t['tadeu']), ('off', t['off'])], 'tadeu')
-    model = _pick('   ' + t['model'], [('usb', t['m_usb']), ('dual', t['m_dual'])], 'usb')
-    name  = FW_FILES[model]
+    name  = FW_FILE
+    print('   ' + t['one'] % FW_VERSION)
     print('   ' + t['dl'] % name)
     data = _fw_download(name)
     if not data:
@@ -2665,11 +2676,12 @@ def fw_firstrun(lang, default_root='', forced=False):
     try: os.makedirs(fwdir, exist_ok=True)
     except Exception: pass
     with open(os.path.join(fwdir, 'update.3do'), 'wb') as f: f.write(u3do)
-    # A versao, num arquivo ao lado: o menu mostra "Versao nova: 1.0.7" antes de gravar.
+    # A versao, num arquivo ao lado: o menu mostra "Versao nova: 1.0.8" antes de gravar.
     with open(os.path.join(fwdir, 'update.ver'), 'wb') as f: f.write((FW_VERSION + '\r\n').encode('ascii'))
-    # A placa escolhida, no arquivo de opcoes (a pagina web le para ja marcar o firmware certo).
-    _cfg_set(root, 'ode_dir', 'LOW' if model == 'usb' else 'HIGH')
+    # (O "ode_dir" do arquivo de opcoes nao e mais gravado: o firmware e um so. Se a linha
+    # ja existe no cartao, fica como esta.)
     print('   ' + t['ok3do'] % (len(u3do) // 1024))
+    print('   ' + t['bs0']); print('   ' + t['bs1']); print('   ' + t['bs2']); print('   ' + t['bs3'])
     if cur == 'off':
         # firmware oficial nao atualiza pelo menu: deixa o .u2f e mostra o passo a passo BOOTSEL
         with open(os.path.join(fwdir, name), 'wb') as f: f.write(data)

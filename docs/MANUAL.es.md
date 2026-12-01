@@ -76,11 +76,13 @@ Al final muestra el **comando equivalente**, para repetirlo sin preguntas la pr�
 
 ### Firmware (opcional)
 
-El generador también prepara el **firmware TADEU**: dices cuál es tu placa y él descarga el archivo correcto y lo deja en `firmware/` en el USB, listo para *Opciones → Dispositivo ODE → Actualizar firmware*. Si tu ODE aún está con el firmware de fábrica, la primera instalación es por BOOTSEL: mantén el botón, conecta el Pico al PC y arrastra el `.uf2`.
+El generador también prepara el **firmware TADEU**: descarga el archivo (uno solo para todas las placas) y lo deja en `firmware/` en el USB, listo para *Opciones → Dispositivo ODE → Actualizar firmware*. Si tu ODE aún está con el firmware de fábrica, la primera instalación es por BOOTSEL: mantén el botón, conecta el Pico al PC y arrastra el `.uf2`.
 
-> ⚠️ **Antes de instalar el TADEU por primera vez, haz una copia del firmware original de tu placa** (`picotool save -a firmware_original.uf2`). El paso a paso, con Zadig en Windows, está en el [README](../README.es.md). El TADEU todavía no se probó en las placas dual de la FZ-10, ni en GoldStar y Sanyo.
+> ⚠️ **Antes de instalar el TADEU por primera vez, haz una copia del firmware original de tu placa** (`picotool save -a firmware_original.uf2`). El paso a paso, con Zadig en Windows, está en el [README](../README.es.md). El TADEU todavía se probó poco en las placas dual de la FZ-10, en GoldStar y en Sanyo.
 
-El generador descarga el **TADEU 1.0.7** de tu placa (**DIR-LOW**: original Waveshare; **DIR-HIGH**: clones tzmwx y TaiHu), graba al lado la versión, que el menú muestra antes de actualizar, y anota la placa en el archivo de opciones de la tarjeta.
+El generador descarga el **TADEU 1.0.8** (`TADEU_1.0.8_HIBRIDA.uf2`, un solo archivo para todas las placas) y graba al lado la versión, que el menú muestra antes de actualizar.
+
+> ⚠️ **¿Pantalla negra en el primer encendido después de actualizar? Es normal.** No apagues: espera a que el LED del Pico parpadee rápido (10 a 30 segundos), apaga la consola, espera 5 segundos y enciéndela de nuevo. El firmware descubrió tu placa y guardó el ajuste; no se repite. LED parpadeando despacio: no se guardó; apaga, enciende y repite.
 
 ---
 

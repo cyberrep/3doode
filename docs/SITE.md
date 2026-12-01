@@ -81,7 +81,7 @@ Tick what you want on the card:
   - **Individual**: one file per image, as always. Works with any firmware.
   - When you change the format, the page converts what is already on the card.
 
-**The page knows what the card has.** After you power the console on once with menu 1.6, the card stores the menu version and the firmware version. The page shows it under *Media* ("On the card: Menu 1.6 ✓ · firmware TADEU 1.0.7 ✓") and already leaves on **No** whatever is on the current version. The top of the page always shows the current versions: **BOOT** and **FIRMWARE**.
+**The page knows what the card has.** After you power the console on once with menu 1.6, the card stores the menu version and the firmware version. The page shows it under *Media* ("On the card: Menu 1.7 ✓ · firmware TADEU 1.0.8 ✓") and already leaves on **No** whatever is on the current version. The top of the page always shows the current versions: **BOOT** and **FIRMWARE**.
 
 <p align="center"><img src="../github/site-3-midias.png" width="640" alt="Media"></p>
 
@@ -91,9 +91,9 @@ Only the files **for your games** are copied. Whatever is on your card and does 
 
 > ⚠️ **First time with TADEU? Back up the original firmware first** (see the warning in the [README](../README.en.md)).
 >
-> ⚠️ **Firmware: DIR-HIGH or DIR-LOW?**
-> **DIR-LOW**: original Waveshare board. **DIR-HIGH**: clone boards (tzmwx, TaiHu).
-> Wrote the wrong one? The console shows the 3DO logo and the screen goes black. Nothing is damaged: put the Pico in BOOTSEL and write the other one.
+> ⭐ **Firmware: one file for every board.** The page always writes **TADEU 1.0.8**; there is no DIR-HIGH or DIR-LOW choice any more.
+>
+> ⚠️ **Black screen at the first power on after updating? It is normal.** Do not turn off: wait for the Pico LED to blink fast (10 to 30 seconds), turn the console off, wait 5 seconds and turn it on again. The firmware found out your board and saved the setting; it does not happen again. LED blinking slowly: not saved; turn off, turn on and repeat.
 
 ### 4. Options — set up the menu
 

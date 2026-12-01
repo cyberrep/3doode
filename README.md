@@ -12,7 +12,9 @@ Menu (`boot.iso`), firmware and card generator for the **SataTo3DO ODE** (RP2040
 
 > **Prefer to do it on the PC, or need to convert games?** Run **`generate_usb.py`** — a **single file** that does everything else: it downloads the art, converts covers, screenshots and videos, builds the game texts and **copies `boot.iso` (the menu)** to the USB.
 
-**Current versions:** menu **1.6** · firmware **TADEU 1.0.7** · [full history](CHANGELOG.md)
+**Current versions:** menu **1.7** · firmware **TADEU 1.0.8** · [full history](CHANGELOG.md)
+
+> ⭐ **New: TADEU firmware 1.0.8, one firmware for every board.** No other 3DO ODE firmware does this: it finds out your board by itself, at the first power on. No more choosing DIR-HIGH or DIR-LOW. [Read more](#-one-firmware-for-every-board-108)
 
 > ⚠️ **Coming from 1.3?** In 1.4 the covers and screenshots changed: covers are now written **in their real proportion** (long boxes and CD jewel cases are no longer stretched) and the images are **sharper and cleaner**. Old images **still work** with menu 1.4, but they look as before (stretched and grainy). To see the difference, **write the media again**: the [web page](https://cyberrep.github.io/3doode/) replaces the old covers and screenshots on the card by itself on the first write; `generate_usb.py` rebuilds them on the first run. Update `boot.iso` along with them.
 
@@ -45,6 +47,7 @@ Menu (`boot.iso`), firmware and card generator for the **SataTo3DO ODE** (RP2040
 | 🚀 **Optimize USB** | Puts the cover, screenshot and video folders at the start of the card, where the ODE finds them at once. Covers open much faster on cards with many games. Takes up to 30 s, only once, and neither copies nor deletes anything. (firmware 1.0.7) |
 | 🎯 **Direct reading (*seek*)** | The ODE jumps to any point of an open file. The menu goes straight to a game's text without reading the descriptions file from the start. (firmware 1.0.7) |
 | 📦 **Covers and screenshots in a pack** | All covers in a single file, and the screenshots in another: the menu goes straight to the image. Built by the web page. (firmware 1.0.7) |
+| ⭐ **One firmware for every board** | One file only: the firmware finds out the board by itself at the first power on and keeps the setting. No more choosing DIR-HIGH or DIR-LOW. (firmware 1.0.8) |
 | 🛟 **Always recoverable** | If something goes wrong, BOOTSEL and a `.uf2` fix it. |
 
 The menu shows what your ODE has in *Options → ODE Device → Features*:
@@ -187,7 +190,7 @@ With that the menu:
 > [!CAUTION]
 > # ⚠️ BACK UP THE ORIGINAL FIRMWARE BEFORE INSTALLING TADEU
 >
-> The TADEU firmware was tested on the **Panasonic FZ-1** and on the **FZ-10** with an ODE. **It has not been tested yet on the dual boards (ODE + CD-ROM) for the FZ-10, nor on GoldStar and Sanyo.** If something does not work on your console, the backup is what brings your board back to what it was.
+> The TADEU firmware was tested on the **Panasonic FZ-1** and on the **FZ-10** with an ODE. **On the dual boards (ODE + CD-ROM) for the FZ-10, on GoldStar and on Sanyo it has had little testing so far.** If something does not work on your console, the backup is what brings your board back to what it was.
 >
 > **Keep a copy of the firmware that is on your board today. It takes 5 minutes and only has to be done once.**
 >
@@ -224,6 +227,7 @@ The **menu runs on both**: at power-on it asks the ODE which firmware and versio
 | Optimize USB or SD: media folders at the start, faster covers | — | ✅ (1.0.7) |
 | Direct reading inside a file (*seek*) | — | ✅ (1.0.7) |
 | Covers and screenshots in a pack (.pak) | — | ✅ (1.0.7) |
+| One file for every board (finds out the board by itself) | — | ✅ (1.0.8) |
 
 Check what your ODE has in *Options → ODE Device → Features*. Everything that depends on TADEU carries the 🟣 badge in this document.
 
@@ -246,6 +250,7 @@ Check what your ODE has in *Options → ODE Device → Features*. Everything tha
 - **USB space** (size and free).
 - **DS3231 clock**: date, time, temperature and battery state.
 - **One source code for both boards**: the original (RP2040-Plus, 4 MB) and the clone with a regular Pico (2 MB).
+- **One file for every board** (1.0.8): the firmware finds out the data direction of the board by itself, at the first power on, and keeps the setting in the Pico flash. Updating later does not erase it.
 - **Optimize USB or SD** (1.0.7): the ODE checks in an instant whether the `covers`, `screenshots`, `videos` and `.config` folders are at the start of the root and, when the menu asks, puts them all there by renaming only. No file is copied.
 - **Direct reading (*seek*)** (1.0.7): the command that jumps inside an open file now really works. The menu uses it to fetch a game's description; it is the base for keeping all covers in a single file.
 
@@ -262,9 +267,25 @@ Check what your ODE has in *Options → ODE Device → Features*. Everything tha
 
 ¹ Not measured separately: the factory firmware opens files the same way TADEU up to 1.0.6 does. ² After optimizing; value measured with the folder at the start of the root. Timings change with the card and with the number of games.
 
+### ⭐ One firmware for every board (1.0.8)
+
+> 🏆 **No other 3DO ODE firmware does this.** There is no "DIR-HIGH" and "DIR-LOW" any more: there is one file, **`TADEU_1.0.8_HIBRIDA.uf2`**, and the firmware finds out your board by itself.
+
+ODE boards use one of two data-direction chips (74HC245 on the original Waveshare, 74LVC4245 on clones such as tzmwx and TaiHu), and they work with the signal inverted from each other. Up to 1.0.7 there was one file for each, and flashing the wrong one gave a black screen. 1.0.8 tests at the first power on, finds out the board and keeps the setting in the Pico. It happens **only once**, and updating the firmware later does not erase the setting.
+
+> ⚠️ **Black screen the first time? It is normal!**
+> 1. **Do not turn off yet.**
+> 2. Wait for the **Pico LED to blink fast** (10 to 30 seconds).
+> 3. Turn the console off, wait 5 seconds and turn it on again.
+> 4. The menu opens. The setting is saved and **this does not happen again**.
+>
+> LED blinking **slowly** = it could not save. Turn off, turn on and repeat.
+
+Works on FZ-1, FZ-10, GoldStar and Sanyo; ODE-only boards and ODE + CD-ROM boards with a physical switch; a 2 MB or a 4 MB Pico.
+
 ### ODE only or ODE + CD-ROM
 
-The menu detects by itself how many drives exist and shows it in *ODE information* as **"ODE only"** or **"ODE + CD-ROM"**. When installing the firmware, use the `.uf2` for **your board**: flashing the other one leaves a black screen after the logo (just flash the right one again through BOOTSEL). The current files are **`TADEU_1.0.7_DIR-LOW`** and **`TADEU_1.0.7_DIR-HIGH`**. Since 1.0.6 they are named **DIR-LOW** (original Waveshare board, 74HC245 chip) and **DIR-HIGH** (clone boards such as tzmwx and TaiHu, 74LVC4245 chip).
+The menu detects by itself how many drives exist and shows it in *ODE information* as **"ODE only"** or **"ODE + CD-ROM"**. The firmware is the same for both: **`TADEU_1.0.8_HIBRIDA.uf2`**.
 
 ### Expansion board (Xport)
 
@@ -590,7 +611,7 @@ It **never deletes** your files.
 
 1. Run `py generate_usb.py` and follow the wizard.
 2. Put the USB in the ODE and turn the console on.
-3. (Optional) To install the **TADEU firmware** for the first time: hold BOOTSEL, plug the Pico into the PC and drag the `.uf2` for your board onto the **RPI-RP2** drive. After that, updates are done from the menu. ⚠️ **Back up the original firmware first** (see the warning under the two firmwares section).
+3. (Optional) To install the **TADEU firmware** for the first time: hold BOOTSEL, plug the Pico into the PC and drag `TADEU_1.0.8_HIBRIDA.uf2` onto the **RPI-RP2** drive. After that, updates are done from the menu. ⚠️ **Back up the original firmware first** (see the warning under the two firmwares section).
 4. (Optional) Install the **[DS3231 clock](docs/RTC.md)**.
 
 The full generator manual is in **[docs/MANUAL.md](docs/MANUAL.md)**.
@@ -618,7 +639,7 @@ firmware/                firmware backup and the update file
 
 ```
 boot/        the menu (boot.iso) — always the latest version
-firmware/    the TADEU firmware (.uf2) for both boards
+firmware/    the TADEU firmware (.uf2), one file for every board
 media/       covers, screenshots and videos already converted for the card, and the game text database
 tools/       the generator (generate_usb.py, a single file)
 docs/        the web page manual, the generator manual and the clock manual

@@ -76,11 +76,13 @@ No fim ele mostra o **comando equivalente**, para você repetir sem perguntas da
 
 ### Firmware (opcional)
 
-O gerador também prepara o **firmware TADEU**: você diz qual é a sua placa e ele baixa o arquivo certo e o deixa em `firmware/` no USB, pronto para *Opções → Dispositivo ODE → Atualizar firmware*. Se o seu ODE ainda está no firmware de fábrica, a primeira instalação é pelo BOOTSEL: segure o botão, ligue o Pico no PC e arraste o `.uf2`.
+O gerador também prepara o **firmware TADEU**: ele baixa o arquivo (um só para todas as placas) e o deixa em `firmware/` no USB, pronto para *Opções → Dispositivo ODE → Atualizar firmware*. Se o seu ODE ainda está no firmware de fábrica, a primeira instalação é pelo BOOTSEL: segure o botão, ligue o Pico no PC e arraste o `.uf2`.
 
-> ⚠️ **Antes de instalar o TADEU pela primeira vez, faça o backup do firmware original da sua placa** (`picotool save -a firmware_original.uf2`). O passo a passo, com o Zadig no Windows, está no [README](../README.pt.md#-os-dois-firmwares). O TADEU ainda não foi testado nas placas dual do FZ-10, nem em GoldStar e Sanyo.
+> ⚠️ **Antes de instalar o TADEU pela primeira vez, faça o backup do firmware original da sua placa** (`picotool save -a firmware_original.uf2`). O passo a passo, com o Zadig no Windows, está no [README](../README.pt.md#-os-dois-firmwares). O TADEU ainda foi pouco testado nas placas dual do FZ-10, em GoldStar e em Sanyo.
 
-O gerador baixa o **TADEU 1.0.7** da sua placa (**DIR-LOW**: original Waveshare; **DIR-HIGH**: clones tzmwx e TaiHu), grava ao lado a versão, que o menu mostra antes de atualizar, e anota a placa no arquivo de opções do cartão.
+O gerador baixa o **TADEU 1.0.8** (`TADEU_1.0.8_HIBRIDA.uf2`, um arquivo só para todas as placas) e grava ao lado a versão, que o menu mostra antes de atualizar.
+
+> ⚠️ **Tela preta na primeira ligada depois de atualizar? É normal.** Não desligue: espere o LED do Pico piscar rápido (10 a 30 segundos), desligue o console, espere 5 segundos e ligue de novo. O firmware descobriu a sua placa e guardou o ajuste; isso não se repete. LED piscando devagar: não gravou; desligue, ligue e repita.
 
 ---
 
