@@ -22,6 +22,10 @@ USO:
   py converter_tudo.py                 (pergunta tudo, passo a passo)
   py converter_tudo.py --sim           (sem perguntas: usa as respostas da ultima vez / os padroes)
   py converter_tudo.py --limpar        (tambem apaga da media/ o que nao tem mais origem)
+  py converter_tudo.py --jogo "Where's Derpy"
+                                       (SO esse jogo: procura a capa, a tela e o video com esse nome
+                                        nas pastas de origem e converte de novo, sem perguntas, com as
+                                        opcoes da ultima vez. Pode repetir: --jogo "A" --jogo "B")
 
 So converte o que e NOVO ou foi ALTERADO: guarda em converter_tudo.estado.json (na pasta das midias) o
 tamanho e a data de cada origem e as opcoes usadas. Trocou a imagem/o video, ou mudou tamanho, fps,
@@ -61,13 +65,26 @@ def find_dir(base, names):
     return None
 
 
+# --jogo: so os arquivos com esses nomes (sem a extensao; vazio = todos).
+JOGOS = []
+
+
 def fontes(midias, tipo, exts):
     d = find_dir(midias, ORIGENS[tipo])
     if not d:
         return []
-    return sorted(os.path.join(d, f) for f in os.listdir(d)
-                  if os.path.isfile(os.path.join(d, f)) and not f.startswith("._")
-                  and os.path.splitext(f)[1].lower() in exts)
+    todos = sorted(os.path.join(d, f) for f in os.listdir(d)
+                   if os.path.isfile(os.path.join(d, f)) and not f.startswith("._")
+                   and os.path.splitext(f)[1].lower() in exts)
+    if not JOGOS:
+        return todos
+    sel = []
+    for j in JOGOS:
+        jl = j.lower()
+        iguais = [p for p in todos if os.path.splitext(os.path.basename(p))[0].lower() == jl]
+        # Sem o nome exato: o que contem o nome (ex.: "Derpy" acha "Where's Derpy.png").
+        sel += iguais or [p for p in todos if jl in os.path.splitext(os.path.basename(p))[0].lower()]
+    return sorted(set(sel))
 
 
 def carregar_gerador(midias):
@@ -235,8 +252,8 @@ def converter(c, g):
     def sobras(pastas, ext, trabalhos):
         """saidas cuja origem nao existe mais (a pessoa apagou ou renomeou a imagem/o video)."""
         tem = {os.path.splitext(os.path.basename(t[0]))[0].lower() for t in trabalhos}
-        if not tem:
-            return                              # sem nenhuma origem: nao mexe (pode ser outra maquina)
+        if not tem or JOGOS:
+            return                              # sem nenhuma origem, ou so alguns jogos (--jogo): nao mexe
         for d in pastas:
             for f in os.listdir(d) if os.path.isdir(d) else []:
                 if f.lower().endswith(ext) and os.path.splitext(f)[0].lower() not in tem:
@@ -415,6 +432,8 @@ def main():
     ap.add_argument("--refazer", action="store_true", help="refaz tudo, mesmo o que ja esta pronto")
     ap.add_argument("--limpar", action="store_true", help="apaga da media/ o que nao tem mais imagem/video de origem")
     ap.add_argument("--sim", action="store_true", help="nao pergunta nada: usa as ultimas respostas / os padroes")
+    ap.add_argument("--jogo", action="append", metavar="NOME",
+                    help="so esse jogo (o nome do arquivo sem extensao): capa, tela e video; pode repetir")
     a = ap.parse_args()
 
     c = dict(PADRAO)
@@ -432,6 +451,19 @@ def main():
             c[k] = getattr(a, k)
     g, onde = carregar_gerador(c["midias"])
     print("(usando %s)" % onde)
+    if a.jogo:
+        # So esses jogos: sem perguntas, com as opcoes da ultima vez, e sempre convertidos de novo
+        # (o pedido e justamente refazer esse). Capas, telas e videos: o que existir com esse nome.
+        JOGOS[:] = [j.strip() for j in a.jogo if j.strip()]
+        a.sim = True
+        a.refazer = True
+        for tipo, ch, exts in (("covers", "capas", g.IMG_EXT), ("screenshots", "telas", g.IMG_EXT),
+                               ("videos", "videos", g.VIDEO_EXT)):
+            achou = fontes(c["midias"], tipo, exts)
+            c[ch] = "s" if achou else "n"
+            print("  %-12s %s" % (tipo + ":", ", ".join(os.path.basename(p) for p in achou) or "(nao achei)"))
+        if c["capas"] == "n" and c["telas"] == "n" and c["videos"] == "n":
+            raise SystemExit("Nao achei capa, tela nem video com o nome: " + ", ".join(JOGOS))
     if not a.sim:
         c = assistente(c, g)
     if not os.path.isdir(c["midias"]):
@@ -443,12 +475,14 @@ def main():
     c["limpar"] = "s" if a.limpar else "n"
     if c["preparo"] not in g.CEL_PRESETS:
         c["preparo"] = "limpa" if "limpa" in g.CEL_PRESETS else "texto"
-    ini["converter"] = {k: v for k, v in c.items() if k not in ("refazer", "q", "inicio", "limpar")}
-    try:
-        with open(INI, "w", encoding="utf-8") as fp:
-            ini.write(fp)
-    except OSError:
-        pass
+    # (Com --jogo as escolhas de capas/telas/videos sao so deste jogo: nao ficam guardadas.)
+    if not JOGOS:
+        ini["converter"] = {k: v for k, v in c.items() if k not in ("refazer", "q", "inicio", "limpar")}
+        try:
+            with open(INI, "w", encoding="utf-8") as fp:
+                ini.write(fp)
+        except OSError:
+            pass
     if c.get("capas") == "s" and os.environ.get("CAPAS_ESTICADAS") == "1":
         print("\n" + "!" * 72)
         print("  ATENCAO: a variavel CAPAS_ESTICADAS=1 esta ligada neste Windows.")

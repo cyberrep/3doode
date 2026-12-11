@@ -627,6 +627,7 @@
 20808|871706E0|covers/large/Tetsujin (Japan).cel
 20808|72227847|covers/large/Tetsujin Returns (Japan).cel
 17488|70A9FCE5|covers/large/The Coven (USA).cel
+19688|E18061E3|covers/large/The Dark Eye.cel
 20088|1B54EB44|covers/large/The Incredible Machine (Japan).cel
 20248|C99DCB3D|covers/large/The Incredible Machine (USA).cel
 20688|614804E3|covers/large/Theatre Wars - Goraku no Dendou (Japan).cel
@@ -1354,6 +1355,7 @@
 6640|63B34D60|covers/small/Tetsujin (Japan).cel
 6640|D05CE42E|covers/small/Tetsujin Returns (Japan).cel
 5576|E7397AA4|covers/small/The Coven (USA).cel
+6016|3340AE9B|covers/small/The Dark Eye.cel
 6360|D89B0403|covers/small/The Incredible Machine (Japan).cel
 6328|FD16925A|covers/small/The Incredible Machine (USA).cel
 6472|6F66E754|covers/small/Theatre Wars - Goraku no Dendou (Japan).cel
@@ -2016,6 +2018,7 @@
 138712|5AB6B661|screenshots/large/Tarot Uranai (Japan).cel
 138712|A2D35B98|screenshots/large/Tetsujin (Japan).cel
 104056|7B68C4BC|screenshots/large/Tetsujin Returns (Japan).cel
+135672|452A6710|screenshots/large/The Dark Eye.cel
 138712|1B7CB2D5|screenshots/large/Theatre Wars - Goraku no Dendou (Japan).cel
 138712|C7381C24|screenshots/large/Theme Park (Europe) (En,Fr).cel
 138712|C7381C24|screenshots/large/Theme Park (Germany).cel
@@ -2668,6 +2671,7 @@
 21688|283FC9E6|screenshots/medium/Tarot Uranai (Japan).cel
 21688|069E4DBB|screenshots/medium/Tetsujin (Japan).cel
 16408|8BB752CF|screenshots/medium/Tetsujin Returns (Japan).cel
+21208|7169E4BD|screenshots/medium/The Dark Eye.cel
 21688|9B30E954|screenshots/medium/Theatre Wars - Goraku no Dendou (Japan).cel
 21688|D11DF886|screenshots/medium/Theme Park (Europe) (En,Fr).cel
 21688|D11DF886|screenshots/medium/Theme Park (Germany).cel
@@ -3082,6 +3086,7 @@
 431120|5BDBA063|videos/Takeru (Japan) (Rev 1).cvd
 555632|6120EAAF|videos/Tanjou - Debut - Pure (Japan) (Rev A).cvd
 859600|04AB3C12|videos/Tarot Uranai (Japan).cvd
+241196|4E3BFE57|videos/The Dark Eye.cvd
 368036|FEF87D25|videos/Theatre Wars - Goraku no Dendou (Japan).cvd
 794292|9CC009B1|videos/Theme Park (USA).cvd
 253612|0166417A|videos/Toki o Koeta Tegami (Japan).cvd
@@ -3134,4 +3139,4 @@
 970932|3E454708|videos/Yuu Yuu Hakusho (Japan).cvd
 505464|A09F6DD6|videos/Yuujou Densetsu - The Doraemons (Japan).cvd
 770280|4F5653BB|videos/Zhadnost - The People's Party (USA, Europe).cvd
-end|3135
+end|3140
