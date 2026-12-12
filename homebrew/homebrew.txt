@@ -94,7 +94,6 @@ genero = Ação
 produtora = Gameblabla
 descricao = Coletânea de quatro jogos homebrew para 3DO: Unlucky Pony, Hinote the Delivery Man, Heli-copt3rs e KillMinds. A compilação reúne versões adaptadas dos jogos em um único disco.
 categoria = COMPILACAO
-download =
 projeto = https://gameblabla.github.io/
 
 [Heli-copt3rs]
@@ -111,7 +110,6 @@ genero = Ação
 produtora = Gameblabla
 descricao = Jogo homebrew independente para 3DO. Mais detalhes ainda não foram confirmados.
 categoria = HOMEBREW
-download = 
 projeto = https://gameblabla.github.io/
 
 [JinglesDefense]
@@ -262,6 +260,16 @@ download = https://archive.org/download/3dohomebrews/The Dark Eye v1.5.iso
 tamanho = 665974784
 projeto = https://www.reddit.com/r/3DO/comments/1y873qx/my_port_of_the_dark_eye_is_complete
 
+[The Need For Speed Unleashed]
+ano = 2026
+genero = Corrida
+produtora = Archive 3DO
+descricao = Need for Speed Unleashed é um projeto de reescrita feito para o 3DO Interactive Multiplayer, baseado no clássico original de 1994 (The Need for Speed).
+categoria = HOMEBREW
+download = https://archive.org/download/3dohomebrews/NeedForSpeedUnleashed.iso
+tamanho = 536444928
+projeto = https://discord.com/channels/510877506744877066/1043142564989108335/threads/1564736485637230682
+
 [The Neverhood]
 ano = 2026
 genero = Aventura
@@ -298,5 +306,4 @@ genero = Ação
 produtora = RetroLoveLetter
 descricao = Jogo homebrew inspirado em Pac-Man, no qual o jogador percorre labirintos enquanto evita inimigos.
 categoria = HOMEBREW
-download = 
 projeto = https://archive3do.com/software-preservation-center/

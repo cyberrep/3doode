@@ -657,6 +657,7 @@
 19688|E18061E3|covers/large/The Dark Eye.cel
 20088|1B54EB44|covers/large/The Incredible Machine (Japan).cel
 20248|C99DCB3D|covers/large/The Incredible Machine (USA).cel
+19688|5E226AF7|covers/large/The Need For Speed Unleashed.cel
 19688|B2CF973B|covers/large/The Neverhood.cel
 20688|614804E3|covers/large/Theatre Wars - Goraku no Dendou (Japan).cel
 28088|23E4B422|covers/large/Theme Park (Europe) (En,Fr).cel
@@ -1416,6 +1417,7 @@
 6016|3340AE9B|covers/small/The Dark Eye.cel
 6360|D89B0403|covers/small/The Incredible Machine (Japan).cel
 6328|FD16925A|covers/small/The Incredible Machine (USA).cel
+6328|49864705|covers/small/The Need For Speed Unleashed.cel
 6328|83F4510D|covers/small/The Neverhood.cel
 6472|6F66E754|covers/small/Theatre Wars - Goraku no Dendou (Japan).cel
 8824|87E78486|covers/small/Theme Park (Europe) (En,Fr).cel
@@ -2103,6 +2105,7 @@
 138712|26739677|screenshots/large/Tetsujin (Japan).cel
 104056|3B33399B|screenshots/large/Tetsujin Returns (Japan).cel
 135672|452A6710|screenshots/large/The Dark Eye.cel
+138104|C328DBD4|screenshots/large/The Need For Speed Unleashed.cel
 104056|7E4FD074|screenshots/large/The Neverhood.cel
 138712|D0E933A5|screenshots/large/Theatre Wars - Goraku no Dendou (Japan).cel
 138712|1123F8AC|screenshots/large/Theme Park (Europe) (En,Fr).cel
@@ -2781,6 +2784,7 @@
 21688|AF269B8B|screenshots/medium/Tetsujin (Japan).cel
 16408|328C33FE|screenshots/medium/Tetsujin Returns (Japan).cel
 21208|7169E4BD|screenshots/medium/The Dark Eye.cel
+21688|C548A440|screenshots/medium/The Need For Speed Unleashed.cel
 16408|5C20027C|screenshots/medium/The Neverhood.cel
 21688|101BF626|screenshots/medium/Theatre Wars - Goraku no Dendou (Japan).cel
 21688|4E611400|screenshots/medium/Theme Park (Europe) (En,Fr).cel
@@ -3252,4 +3256,4 @@
 970932|3E454708|videos/Yuu Yuu Hakusho (Japan).cvd
 505464|A09F6DD6|videos/Yuujou Densetsu - The Doraemons (Japan).cvd
 770280|4F5653BB|videos/Zhadnost - The People's Party (USA, Europe).cvd
-end|3253
+end|3257
