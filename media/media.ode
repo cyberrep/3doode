@@ -46,6 +46,7 @@
 19128|DF8D151D|covers/large/BattleSport (USA).cel
 20088|363FC223|covers/large/Belzerion (Japan).cel
 23048|10BDF16C|covers/large/BioFury (USA) (Unl).cel
+23048|10BDF16C|covers/large/BioFury.cel
 20488|BE935E3A|covers/large/Bishoujo Senshi Sailor Moon S (Japan).cel
 19688|BDD710B4|covers/large/Bizarro Untergrund.cel
 17288|2219B879|covers/large/Blade Force (Europe).cel
@@ -803,6 +804,7 @@
 6016|0F83A780|covers/small/BattleSport (USA).cel
 6360|C73DD12D|covers/small/Belzerion (Japan).cel
 7264|B52ED272|covers/small/BioFury (USA) (Unl).cel
+7264|B52ED272|covers/small/BioFury.cel
 6472|B3B03B7C|covers/small/Bishoujo Senshi Sailor Moon S (Japan).cel
 6328|09D039BD|covers/small/Bizarro Untergrund.cel
 5464|6DD452D5|covers/small/Blade Force (Europe).cel
@@ -2893,6 +2895,7 @@
 1131656|3D28BB6C|videos/BattleSport (USA).cvd
 960324|A15E288B|videos/Belzerion (Japan).cvd
 552956|73855E40|videos/BioFury (USA) (Unl).cvd
+552956|73855E40|videos/BioFury.cvd
 1020332|1107C0C1|videos/Bishoujo Senshi Sailor Moon S (Japan).cvd
 1843316|2C88FE13|videos/Blade Force (USA).cvd
 1104552|80C6A764|videos/Blonde Justice (USA).cvd
@@ -3247,4 +3250,4 @@
 970932|3E454708|videos/Yuu Yuu Hakusho (Japan).cvd
 505464|A09F6DD6|videos/Yuujou Densetsu - The Doraemons (Japan).cvd
 770280|4F5653BB|videos/Zhadnost - The People's Party (USA, Europe).cvd
-end|3248
+end|3251
