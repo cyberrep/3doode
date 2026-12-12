@@ -201,7 +201,7 @@ categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/REAL 3DO Tetris 2 v1B.iso
 projeto = https://3dodev.com/software/homebrew/games
 
-[Space Invaders Invaders]
+[Space Invaders]
 ano = 2014
 genero = Tiro
 produtora = Sebastian Mihai
