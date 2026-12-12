@@ -5,6 +5,7 @@ produtora = SirVH
 descricao = Adaptação para 3DO do clássico jogo de pinball lançado originalmente com o Windows 95.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/space-cadet-pinball-3do-0.0.1.iso
+tamanho = 4237312
 projeto = https://sirvh.itch.io/3d-pinball-space-cadet-3do
 
 [Alien vs Predator]
@@ -14,6 +15,7 @@ produtora = old_pirate
 descricao = Port para 3DO do clássico jogo de ação em primeira pessoa lançado originalmente para Atari Jaguar, com jogabilidade no estilo Doom.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/Alien_vs_Predator_full_v1.0.3.iso
+tamanho = 24178688
 projeto = https://old-pirate.itch.io/alien-vs-predator-3do
 
 [AstroPatank]
@@ -23,6 +25,7 @@ produtora = Optimus6128
 descricao = Jogo de tiro com nave espacial, exploração de labirintos e obstáculos. Esta versão é beta.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/astropatank_3DO_beta_1.iso
+tamanho = 43548672
 projeto = https://optimus6128.itch.io/astropatank
 
 [BioFury]
@@ -32,6 +35,7 @@ produtora = Retro Love Letter
 descricao = Jogo de tiro em primeira pessoa com temática de terror, 12 fases, inimigos e armas.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/biofury.iso
+tamanho = 78905344
 projeto = https://worldofgamespublishing.com/shop/ols/products/biofury-3do
 
 [Bizarro Untergrund]
@@ -41,6 +45,7 @@ produtora = Optimus6128
 descricao = Jogo independente de exploração subterrânea, no qual o jogador percorre ambientes e túneis em busca de recursos.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/bizarro_unterground_1.0.1.iso
+tamanho = 74711040
 projeto = https://optimus6128.itch.io/bizarro-untergrund
 
 [Blaze Doom Adventure]
@@ -50,6 +55,7 @@ produtora = Gameblabla
 descricao = Aventura em que Blaze the Cat percorre 15 fases inspiradas em diferentes mundos de videogame, incluindo zonas de Sonic e o Reino do Cogumelo. Na história, Blaze é procurada por um Dr. Eggman Nega mais velho, vindo de uma linha do tempo alternativa, e precisa viajar por mundos fragmentados para tentar impedir um futuro catastrófico.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/BlazeDoom3DO.iso
+tamanho = 595689472
 projeto = https://gameblabla.github.io/
 
 [Crystal Borg in Hyperspace]
@@ -59,6 +65,7 @@ produtora = BugoTheCat
 descricao = Pequena demonstração jogável de ficção científica desenvolvida para o 3DO.
 categoria = DEMO
 download = https://archive.org/download/3dohomebrews/CrystalBorgInHyperspace.iso
+tamanho = 2588672
 projeto = https://archive3do.com/software-preservation-center/
 
 [Dead Money]
@@ -68,6 +75,7 @@ produtora = William Matthews
 descricao = Jogo de ação e labirinto em que o jogador deve coletar moedas e latas para concluir cada andar, evitando inimigos como Gooty, Floopy e Bogey. Uma lata de Power Cola permite perseguir os inimigos por alguns segundos. A aventura passa por áreas como um saguão, uma ala de jogos, uma estufa e uma discoteca, com placar de recordes.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/dead-money-campaign-c45db224.iso
+tamanho = 12267520
 projeto = https://3dokid.com/games/dead-money/
 
 [Evil Australians: Rise of Stupidity]
@@ -77,6 +85,7 @@ produtora = Gameblabla
 descricao = Jogo independente de ação e humor desenvolvido por Gameblabla para o 3DO.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/Evil Australians - Rise of Stupidity v1.1 (2017)(Gameblabla).iso
+tamanho = 5373952
 projeto = https://gameblabla.github.io/
 
 [Gameblabla's Crappy Compilation]
@@ -85,7 +94,7 @@ genero = Ação
 produtora = Gameblabla
 descricao = Coletânea de quatro jogos homebrew para 3DO: Unlucky Pony, Hinote the Delivery Man, Heli-copt3rs e KillMinds. A compilação reúne versões adaptadas dos jogos em um único disco.
 categoria = COMPILACAO
-download = https://consolemods.org/wiki/3DO:Homebrew_Games_List
+download =
 projeto = https://gameblabla.github.io/
 
 [Heli-copt3rs]
@@ -94,6 +103,7 @@ produtora = Gameblabla
 descricao = Port para 3DO de Swing Copters, jogo para dispositivos móveis criado por .GEARS.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/heli_copt3rs.iso
+tamanho = 3604480
 projeto = https://gameblabla.github.io/
 
 [Hide the Baby]
@@ -101,7 +111,7 @@ genero = Ação
 produtora = Gameblabla
 descricao = Jogo homebrew independente para 3DO. Mais detalhes ainda não foram confirmados.
 categoria = HOMEBREW
-download = PENDENTE DE VALIDACAO
+download = 
 projeto = https://gameblabla.github.io/
 
 [JinglesDefense]
@@ -111,6 +121,7 @@ produtora = RetroLoveLetter
 descricao = Jogo de estratégia e quebra-cabeça inspirado em Rodent's Revenge, no qual o jogador precisa lidar com inimigos em um tabuleiro.
 categoria = DEMO
 download = https://archive.org/download/3dohomebrews/jdef.iso
+tamanho = 59506688
 projeto = https://3dodev.com/software/homebrew/games
 
 [Lycanthropy: A Christmas Reckoning]
@@ -120,6 +131,7 @@ produtora = William Matthews
 descricao = Jogo de ação arcade natalino: na véspera de Natal em Londres, seis lobisomens bloqueiam o caminho entre a Oxford Street e o Palácio de Buckingham. O jogador escolhe um de quatro lutadores (Will, Nell, Fred ou Fumi) e enfrenta os lobos atirando bolas de neve, escolhendo o tamanho, a mira e o momento do arremesso. Três acertos seguidos carregam um golpe especial. Esta versão é beta, com campanha de seis fases.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/lycanthropy-beta.iso
+tamanho = 38381568
 projeto = https://3dokid.com/games/lycanthropy/
 
 [Mortal Kombat 2]
@@ -129,6 +141,7 @@ produtora = 3DO HD
 descricao = Remake independente de Mortal Kombat II desenvolvido do zero para 3DO, sem utilizar o código-fonte original do jogo.
 categoria = REMAKE
 download = https://archive.org/download/3dohomebrews/MK2 V12.iso
+tamanho = 125468672
 projeto = https://archive3do.com/software-preservation-center/
 
 [Noggin Knockers]
@@ -138,6 +151,7 @@ produtora = trapexit
 descricao = Jogo de ação inspirado em Pong, com personagens e habilidades especiais.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/nogginknockers_v1.0.iso
+tamanho = 5480448
 projeto = https://github.com/trapexit/3do-bls-nogginknockers
 
 [Noggin Knockers 2]
@@ -147,6 +161,7 @@ produtora = trapexit
 descricao = Sequência de Noggin Knockers, mantendo a disputa no estilo Pong com personagens e habilidades especiais.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/nogginknockers2_v1.0.iso
+tamanho = 25241600
 projeto = https://github.com/trapexit/3do-bls-nogginknockers2
 
 [OpenLara]
@@ -156,6 +171,7 @@ produtora = XProger
 descricao = Port para 3DO do projeto OpenLara, uma implementação de código aberto do motor de Tomb Raider.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/OpenLara.iso
+tamanho = 19267584
 projeto = https://github.com/XProger/OpenLara
 
 [OptiDoom]
@@ -165,6 +181,7 @@ produtora = Optimus6128
 descricao = Versão modificada do port de DOOM para 3DO, com foco em otimizações de desempenho e melhorias no jogo.
 categoria = PORT / MOD
 download = https://archive.org/download/3dohomebrews/optidoom_v03.iso
+tamanho = 160825344
 projeto = https://github.com/Optimus6128/optidoom3do
 
 [REAL Super Breakout]
@@ -173,6 +190,7 @@ produtora = 3DO HD
 descricao = Jogo homebrew inspirado no clássico Breakout, no qual o jogador controla uma raquete para rebater a bola e destruir blocos. A versão disponível é uma demonstração ainda em desenvolvimento.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/3DO Breakout BETA.iso
+tamanho = 116883456
 projeto = https://archive3do.com/software-preservation-center/
 
 [REAL Tempest]
@@ -182,6 +200,7 @@ produtora = RetroLoveLetter
 descricao = Jogo homebrew inspirado em Tempest, clássico de ação vetorial da Atari.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/tempest3do.iso
+tamanho = 67862528
 projeto = https://archive3do.com/software-preservation-center/
 
 [REAL Tetris]
@@ -191,6 +210,7 @@ produtora = 3DO HD
 descricao = Adaptação de Tetris para 3DO, com temas e paletas de cores selecionáveis.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/REAL 3DO Tetris 1H.iso
+tamanho = 108888064
 projeto = https://3dodev.com/software/homebrew/games
 
 [REAL Tetris 2]
@@ -199,6 +219,7 @@ produtora = 3DO HD
 descricao = Segunda versão de REAL Tetris para 3DO, dando continuidade à adaptação do clássico jogo de encaixe de peças.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/REAL 3DO Tetris 2 v1B.iso
+tamanho = 156303360
 projeto = https://3dodev.com/software/homebrew/games
 
 [Space Invaders]
@@ -208,6 +229,7 @@ produtora = Sebastian Mihai
 descricao = Jogo independente inspirado em Space Invaders, desenvolvido por Sebastian Mihai para 3DO.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/spaceii.iso
+tamanho = 3407872
 projeto = http://sebastianmihai.com/space-invaders-invaders.html
 
 [Super Quartet]
@@ -217,6 +239,7 @@ produtora = Gameblabla
 descricao = Jogo de quebra-cabeça baseado em KillMinds e Quartet. O objetivo é mover peças quadradas para preencher quatro posições disponíveis. O jogador começa com três vidas, e o tempo diminui progressivamente; ocupar uma posição já preenchida ou demorar demais faz perder uma vida.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/killminds_3do.iso
+tamanho = 3702784
 projeto = https://gameblabla.github.io/
 
 [The Abbey of Crime Extensum]
@@ -226,6 +249,7 @@ produtora = kikems
 descricao = Port para 3DO de The Abbey of Crime Extensum, remake gratuito do clássico espanhol La Abadía del Crimen (1987), inspirado em O Nome da Rosa, de Umberto Eco. O jogador controla o frei franciscano Guilherme de Occam e o noviço Adso de Melk na investigação de uma série de assassinatos numa abadia beneditina.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/AbadiaExtensum.iso
+tamanho = 66170880
 projeto = https://ko-fi.com/post/The-Abbey-of-Crime-is-coming-to-the-3DO-N1O12BF1F2
 
 [The Dark Eye]
@@ -235,6 +259,7 @@ produtora = OfManNotMachine
 descricao = Port para 3DO do jogo de terror point-and-click lançado em 1995 para Windows 3.1 e Mac, inspirado em contos de Edgar Allan Poe.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/The Dark Eye v1.5.iso
+tamanho = 665974784
 projeto = https://www.reddit.com/r/3DO/comments/1y873qx/my_port_of_the_dark_eye_is_complete
 
 [The Neverhood]
@@ -244,6 +269,7 @@ produtora = old_pirate
 descricao = Aventura point-and-click lançada originalmente em 1996, inteiramente animada com massinha de modelar. O jogador controla Klaymen, que desperta em um mundo surreal e resolve enigmas para descobrir suas origens e impedir os planos de Klogg, que roubou a coroa de Hoborg.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/neverhood_v1.0.1.iso
+tamanho = 364193792
 projeto = https://old-pirate.itch.io/the-neverhood-3do
 
 [Vector Vigil]
@@ -253,6 +279,7 @@ produtora = William Matthews
 descricao = Jogo de tiro espacial com gráficos vetoriais (wireframe), ambientado em 1999. O jogador pilota a nave experimental Faraday por cinco setores contra quatro frotas alienígenas e uma nave-comando. Inimigos danificados podem sair da formação e atacar sozinhos. São dois mísseis teleguiados por setor, e uma mira que não trava não gasta munição.
 categoria = HOMEBREW
 download = https://archive.org/download/3dohomebrews/vector-vigil-fd3eab01.iso
+tamanho = 9691136
 projeto = https://3dokid.com/games/vector-vigil/
 
 [Where's Derpy?]
@@ -262,6 +289,7 @@ produtora = Gameblabla
 descricao = Port para 3DO de um jogo originalmente desenvolvido em Flash.
 categoria = PORT
 download = https://archive.org/download/3dohomebrews/wd_3do.iso
+tamanho = 29409280
 projeto = https://gameblabla.github.io/
 
 [Wreckman]
@@ -270,5 +298,5 @@ genero = Ação
 produtora = RetroLoveLetter
 descricao = Jogo homebrew inspirado em Pac-Man, no qual o jogador percorre labirintos enquanto evita inimigos.
 categoria = HOMEBREW
-download = PENDENTE DE VALIDACAO
+download = 
 projeto = https://archive3do.com/software-preservation-center/
