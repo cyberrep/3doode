@@ -5,6 +5,7 @@ converter_tudo.py  -  converte TODA a biblioteca de midias do 3DO ODE para o for
 
 Le as suas pastas de ORIGEM (dentro da pasta das midias):
     covers/        imagens das capas   (png, jpg, webp...)
+    covers/homebrew/  capas dos jogos da lista Homebrew (mesmo nome do bloco [Nome] do homebrew.txt)
     screenshots/   imagens das telas
     videos/        videos              (mp4, avi, mkv...)
 
@@ -14,6 +15,11 @@ e cria a pasta  media/  ja no formato que a pessoa usa no cartao:
     media/screenshots/medium   telas 120x90     (.cel)
     media/screenshots/large    telas 304x228    (.cel)
     media/videos               previas em Cinepak (.cvd), no tamanho, quadros por segundo e segundos escolhidos
+    media/covers/homebrew.pak  as capas de covers/homebrew/ num arquivo so (a tela Homebrew do menu
+                               baixa ele uma vez e mostra as capas na hora)
+
+As capas de covers/homebrew/ tambem vao para media/covers/small e large, como as outras: quando a
+pessoa baixa o jogo, o menu pega a capa, a tela e o video dele igual aos outros jogos.
 
 Usa as funcoes do proprio generate_usb.py (deixe-o ao lado deste arquivo), entao o resultado e
 identico ao que o gerador grava. Depois, o sobe_3doode.py so manda essa pasta media/ para o GitHub.
@@ -69,13 +75,27 @@ def find_dir(base, names):
 JOGOS = []
 
 
+def arquivos(d, exts):
+    if not d or not os.path.isdir(d):
+        return []
+    return sorted(os.path.join(d, f) for f in os.listdir(d)
+                  if os.path.isfile(os.path.join(d, f)) and not f.startswith("._")
+                  and os.path.splitext(f)[1].lower() in exts)
+
+
+def pasta_homebrew(midias):
+    """covers/homebrew/ (as capas da lista Homebrew), ou None."""
+    return find_dir(find_dir(midias, ORIGENS["covers"]) or "", {"homebrew"})
+
+
 def fontes(midias, tipo, exts):
     d = find_dir(midias, ORIGENS[tipo])
     if not d:
         return []
-    todos = sorted(os.path.join(d, f) for f in os.listdir(d)
-                   if os.path.isfile(os.path.join(d, f)) and not f.startswith("._")
-                   and os.path.splitext(f)[1].lower() in exts)
+    todos = arquivos(d, exts)
+    if tipo == "covers":
+        # As capas do Homebrew viram capas normais tambem (mesmas pastas de saida).
+        todos = sorted(todos + arquivos(pasta_homebrew(midias), exts))
     if not JOGOS:
         return todos
     sel = []
@@ -224,6 +244,72 @@ def assistente(c, g):
 
 
 # ------------------------------------------------------------------ conversao
+# ------------------------------------------------------------------ homebrew.pak
+# O pacote das capas da tela Homebrew do menu: o mesmo formato dos pacotes do generate_usb
+# (big-endian): "3DPK", 1, 0, quantas (2 bytes); quantas x {hash, posicao} em ordem de hash;
+# as imagens .cel. Cada jogo entra duas vezes: a capa grande (hash do nome) e a pequena
+# (hash do nome + "#small"). hash = FNV-1a 32 com A-Z em minusculas (igual ao menu).
+PAK_HB = "homebrew.pak"
+
+
+def pak_hash(nome):
+    h = 2166136261
+    for b in nome.encode("utf-8"):
+        if 65 <= b <= 90:
+            b += 32
+        h = ((h ^ b) * 16777619) & 0xffffffff
+    return h
+
+
+def monta_pak_homebrew(midias, out, exts):
+    """Monta media/covers/homebrew.pak com as capas de covers/homebrew/ ja convertidas.
+    Devolve a linha do resumo (ou None quando nao ha a pasta covers/homebrew/)."""
+    import unicodedata
+    d = pasta_homebrew(midias)
+    destino = os.path.join(out, "covers", PAK_HB)
+    if not d:
+        return None
+    itens, faltam, iguais = {}, [], []
+    for p in arquivos(d, exts):
+        nome = unicodedata.normalize("NFC", os.path.splitext(os.path.basename(p))[0])
+        for tam, suf in (("large", ""), ("small", "#small")):
+            cel = os.path.join(out, "covers", tam, os.path.splitext(os.path.basename(p))[0] + ".cel")
+            if not os.path.isfile(cel):
+                faltam.append(nome)
+                break
+            k = pak_hash(nome + suf)
+            if k in itens and itens[k][0] != nome:
+                iguais.append("%s / %s" % (itens[k][0], nome))
+                continue
+            itens[k] = (nome, cel)
+    if not itens:
+        if os.path.isfile(destino):
+            os.remove(destino)
+        return "homebrew.pak: nenhuma capa em covers/homebrew/ convertida (pacote nao gerado)"
+    if len(itens) > 1000:
+        return "homebrew.pak: NAO gerado - %d capas (o limite e 500 jogos)" % (len(itens) // 2)
+    chaves = sorted(itens)
+    pos, tab, corpo = 8 + 8 * len(chaves), [], []
+    for k in chaves:
+        with open(itens[k][1], "rb") as fp:
+            dado = fp.read()
+        dado += b"\0" * (-len(dado) % 4)
+        tab.append(struct.pack(">II", k, pos))
+        corpo.append(dado)
+        pos += len(dado)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    tmp = destino + ".tmp"
+    with open(tmp, "wb") as fp:
+        fp.write(b"3DPK" + bytes([1, 0]) + struct.pack(">H", len(chaves)) + b"".join(tab) + b"".join(corpo))
+    os.replace(tmp, destino)
+    linha = "homebrew.pak: %d jogos, %s" % (len(chaves) // 2, tam_txt(pos))
+    if faltam:
+        linha += " (sem o .cel convertido, ficaram de fora: %s)" % ", ".join(sorted(set(faltam))[:10])
+    if iguais:
+        linha += " (nomes com o mesmo codigo, so o primeiro entrou: %s)" % ", ".join(iguais[:5])
+    return linha
+
+
 def converter(c, g):
     import concurrent.futures as cf
     midias = c["midias"]
@@ -351,6 +437,10 @@ def converter(c, g):
         g.cel_set_options(c["preparo"])
         imagens("capas", "covers", (("small", g.CEL_COVER_SMALL), ("large", g.CEL_COVER_BOX)), True,
                 ("formato=esticado" if os.environ.get("CAPAS_ESTICADAS") == "1" else "formato=real") + " imagem=limpa")
+    # O pacote das capas do Homebrew: sempre com TODAS as capas de covers/homebrew/ (mesmo com --jogo).
+    linha = monta_pak_homebrew(midias, out, g.IMG_EXT)
+    if linha:
+        linhas.append(linha)
     if c["telas"] == "s":
         imagens("telas", "screenshots", (("medium", g.CEL_SHOT_MEDIUM), ("large", g.CEL_SHOT_LARGE)), False, "imagem=limpa")
     if c["videos"] == "s":
@@ -403,6 +493,10 @@ def converter(c, g):
         n, t = pasta_tam(os.path.join(out, *sub.split("/")))
         total += t
         print("    %-20s %5d arquivos  %10s" % (sub, n, tam_txt(t)))
+    pak = os.path.join(out, "covers", PAK_HB)
+    if os.path.isfile(pak):
+        total += os.path.getsize(pak)
+        print("    %-20s %5s           %10s" % ("covers/" + PAK_HB, "", tam_txt(os.path.getsize(pak))))
     print("    %-20s %5s           %10s" % ("TOTAL", "", tam_txt(total)))
     print("  Tempo: %s" % tempo_txt(time.time() - t_ini))
     if erros:
