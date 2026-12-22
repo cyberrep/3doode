@@ -182,6 +182,15 @@ download = https://archive.org/download/3dohomebrews/optidoom_v03.iso
 tamanho = 160825344
 projeto = https://github.com/Optimus6128/optidoom3do
 
+[REAL Doom]
+ano = 2026
+genero = Tiro em 1ª pessoa
+produtora = Mister_Grave
+descricao = Reconstrução completa da versão original de DOOM para 3DO, com motor refeito e muito otimizado em assembly para o ARM60. Traz 32 fases (incluindo Thy Flesh Consumed e fases da versão de PlayStation), o Cyberdemon e o Spider Mastermind, iluminação colorida e dinâmica, IA melhorada, música estéreo a 44 kHz, vídeos novos em tela cheia e quatro espaços para salvar.
+categoria = PORT / MOD
+download = https://archive.org/download/3dohomebrews/REAL DOOM 3DO.iso
+projeto = https://mister-grave.itch.io/real-doom
+
 [REAL Super Breakout]
 genero = Ação
 produtora = 3DO HD

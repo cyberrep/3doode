@@ -483,6 +483,7 @@
 28088|4026488D|covers/large/Quarantine (USA, Japan) (En,Ja,Fr,De,Es).cel
 20248|6A42B678|covers/large/Quarterback Attack (USA).cel
 19128|8DF6CBAF|covers/large/Quarterback Attack - The Professional Quarterback Simulator (USA).cel
+19688|1C4BF6B7|covers/large/REAL DOOM 3DO.cel
 19688|B6B16775|covers/large/REAL Super Breakout.cel
 19688|4F535200|covers/large/REAL Tempest.cel
 19688|8507B075|covers/large/REAL Tetris 2.cel
@@ -1243,6 +1244,7 @@
 8824|40044722|covers/small/Quarantine (USA, Japan) (En,Ja,Fr,De,Es).cel
 6328|340CE90A|covers/small/Quarterback Attack (USA).cel
 6016|B119F8FA|covers/small/Quarterback Attack - The Professional Quarterback Simulator (USA).cel
+6328|42589173|covers/small/REAL DOOM 3DO.cel
 6328|8BE018A2|covers/small/REAL Super Breakout.cel
 6328|9734B183|covers/small/REAL Tempest.cel
 6328|002FF5C4|covers/small/REAL Tetris 2.cel
@@ -1957,6 +1959,7 @@
 138712|DD02FF37|screenshots/large/Quarantine (USA, Japan) (En,Ja,Fr,De,Es).cel
 134152|AD803153|screenshots/large/Quarterback Attack (USA).cel
 138712|211651CF|screenshots/large/Quarterback Attack - The Professional Quarterback Simulator (USA).cel
+115000|C367ED83|screenshots/large/REAL DOOM 3DO.cel
 115000|5B7B75D8|screenshots/large/REAL Tempest.cel
 86424|F35D9592|screenshots/large/REAL Tetris.cel
 138712|8DE5474E|screenshots/large/Real Pinball (Canada).cel
@@ -2636,6 +2639,7 @@
 21688|D173A21A|screenshots/medium/Quarantine (USA, Japan) (En,Ja,Fr,De,Es).cel
 20968|4240D677|screenshots/medium/Quarterback Attack (USA).cel
 21688|9B315537|screenshots/medium/Quarterback Attack - The Professional Quarterback Simulator (USA).cel
+18088|7038C4EC|screenshots/medium/REAL DOOM 3DO.cel
 18088|17A88238|screenshots/medium/REAL Tempest.cel
 13528|369C86AF|screenshots/medium/REAL Tetris.cel
 21688|F601332B|screenshots/medium/Real Pinball (Canada).cel
@@ -3256,4 +3260,4 @@
 970932|3E454708|videos/Yuu Yuu Hakusho (Japan).cvd
 505464|A09F6DD6|videos/Yuujou Densetsu - The Doraemons (Japan).cvd
 770280|4F5653BB|videos/Zhadnost - The People's Party (USA, Europe).cvd
-end|3257
+end|3261
